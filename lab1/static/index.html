@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Учебный планировщик</p>
+        <h1>Study Planner</h1>
+        <p>Соберите дедлайны по всем курсам в одном месте.</p>
+      </div>
+      <span id="service-status" class="status">проверка сервиса…</span>
+    </header>
+
+    <section class="panel">
+      <h2>Новая задача</h2>
+      <form id="task-form">
+        <label>Задача<input name="title" maxlength="160" placeholder="Подготовить отчёт по ЛР 1" required></label>
+        <label>Курс<input name="course" maxlength="80" placeholder="Контейнеризация" required></label>
+        <label>Дедлайн<input name="due_date" type="date"></label>
+        <label>Приоритет
+          <select name="priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </label>
+        <button type="submit">Добавить</button>
+      </form>
+      <p id="form-error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Мои задачи</h2>
+        <button id="refresh" class="secondary" type="button">Обновить</button>
+      </div>
+      <div id="task-list" class="task-list"></div>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
