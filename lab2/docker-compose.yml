@@ -1,0 +1,67 @@
+x-planner: &planner
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: study-planner:lab2
+  pull_policy: build
+  env_file:
+    - .env
+  networks:
+    - planner-net
+
+services:
+  db:
+    image: postgres:17-bookworm
+    container_name: lab2-db
+    env_file:
+      - .env
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - planner-net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  init:
+    <<: *planner
+    container_name: lab2-init
+    command: ["python", "/app/app.py", "init"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *planner
+    container_name: lab2-app
+    command: ["python", "/app/app.py", "serve"]
+    ports:
+      - "127.0.0.1:${HOST_PORT:?Set HOST_PORT in .env}:${PORT:?Set PORT in .env}"
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ['PORT'] + '/ready', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  postgres-data:
+
+networks:
+  planner-net:
+    driver: bridge
