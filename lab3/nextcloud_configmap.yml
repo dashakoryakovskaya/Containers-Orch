@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nextcloud-configmap
+data:
+  NEXTCLOUD_UPDATE: "1"
+  NEXTCLOUD_ADMIN_USER: labadmin
+  NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1"
+  POSTGRES_HOST: postgres-service
+  PHP_MEMORY_LIMIT: 512M
