@@ -1,0 +1,20 @@
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nextcloud   1/1     1            1           9m11s
+deployment.apps/postgres    1/1     1            1           9m11s
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/nextcloud-6f68dbf94f-ckcd2   1/1     Running   0          4m9s
+pod/postgres-8745dcf68-88f2f     1/1     Running   0          4m25s
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/nextcloud          NodePort    10.106.233.47   <none>        80:30080/TCP   9m11s
+service/postgres-service   ClusterIP   10.108.9.230    <none>        5432/TCP       9m11s
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/nextcloud-data   Bound    pvc-6e4038ef-78e4-4569-b9e9-e7e7125d2236   2Gi        RWO            standard       <unset>                 9m11s
+persistentvolumeclaim/postgres-data    Bound    pvc-ed3329fd-5401-4a1e-b9ce-a6e88d6fabc1   1Gi        RWO            standard       <unset>                 9m11s
+
+PASS: Nextcloud is installed and uses PostgreSQL
+PASS: authenticated upload and download
+PASS: PostgreSQL scale 1 -> 0 -> 1 preserves data
+PASS: Nextcloud restart preserves files; test file removed
