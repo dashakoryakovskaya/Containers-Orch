@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: planner-configmap
+data:
+  DB_BACKEND: postgres
+  PGHOST: postgres-service
+  PGPORT: "5432"
+  HTTP_HOST: "0.0.0.0"
+  PORT: "8080"
+  PYTHONUNBUFFERED: "1"
