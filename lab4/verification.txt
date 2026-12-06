@@ -1,0 +1,21 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE    LABELS
+deployment.apps/planner    1/1     1            1           111s   app.kubernetes.io/part-of=study-planner,lab=lab4
+deployment.apps/postgres   1/1     1            1           111s   app.kubernetes.io/part-of=study-planner,lab=lab4
+
+NAME                            READY   STATUS    RESTARTS   AGE   LABELS
+pod/planner-5b95bfb777-z5pjr    1/1     Running   0          93s   app.kubernetes.io/part-of=study-planner,app=planner,lab=lab4,pod-template-hash=5b95bfb777
+pod/postgres-5544458857-gbmpw   1/1     Running   0          96s   app.kubernetes.io/part-of=study-planner,app=postgres,lab=lab4,pod-template-hash=5544458857
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE    LABELS
+service/planner            NodePort    10.109.65.1      <none>        8080:30084/TCP   111s   app.kubernetes.io/part-of=study-planner,lab=lab4
+service/postgres-service   ClusterIP   10.103.107.157   <none>        5432/TCP         111s   app.kubernetes.io/part-of=study-planner,lab=lab4
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    LABELS
+persistentvolumeclaim/postgres-data   Bound    pvc-577ec053-8b57-44e4-9e6a-b74c159306f6   1Gi        RWO            standard       <unset>                 111s   app.kubernetes.io/part-of=study-planner,lab=lab4
+Study Planner database initialized
+
+PASS: two deployments, custom image, successful init and additional labels
+PASS: web interface, static files, create, list and complete
+PASS: database outage keeps server alive and makes Pod not ready
+PASS: PostgreSQL scale 1 -> 0 -> 1 preserves data and readiness recovers
+PASS: application restart repeats init safely; delete works
