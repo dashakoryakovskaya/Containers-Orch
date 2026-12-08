@@ -15,5 +15,6 @@ resources:
   - pg_service.yml
   - pg_deployment.yml
   - planner_configmap.yml
+  - planner_secret.yml
   - planner_deployment.yml
   - planner_service.yml

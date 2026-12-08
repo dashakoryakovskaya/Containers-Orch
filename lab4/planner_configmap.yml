@@ -5,6 +5,7 @@ metadata:
 data:
   DB_BACKEND: postgres
   PGHOST: postgres-service
+  PGDATABASE: planner
   PGPORT: "5432"
   HTTP_HOST: "0.0.0.0"
   PORT: "8080"

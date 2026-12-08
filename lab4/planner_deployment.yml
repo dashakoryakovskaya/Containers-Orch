@@ -23,22 +23,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: planner-configmap
-          env:
-            - name: PGDATABASE
-              valueFrom:
-                configMapKeyRef:
-                  name: postgres-configmap
-                  key: POSTGRES_DB
-            - name: PGUSER
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-secret
-                  key: POSTGRES_USER
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-secret
-                  key: POSTGRES_PASSWORD
+            - secretRef:
+                name: planner-secret
           resources:
             requests:
               cpu: 50m
@@ -56,22 +42,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: planner-configmap
-          env:
-            - name: PGDATABASE
-              valueFrom:
-                configMapKeyRef:
-                  name: postgres-configmap
-                  key: POSTGRES_DB
-            - name: PGUSER
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-secret
-                  key: POSTGRES_USER
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-secret
-                  key: POSTGRES_PASSWORD
+            - secretRef:
+                name: planner-secret
           resources:
             requests:
               cpu: 100m
