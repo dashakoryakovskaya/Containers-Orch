@@ -31,13 +31,13 @@ spec:
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
-                name: postgres-configmap
+                name: nextcloud-configmap
             - secretRef:
-                name: postgres-secret
+                name: nextcloud-db-secret
           command:
             - sh
             - -c
-            - until pg_isready -h postgres-service -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 2; done
+            - until pg_isready -h "$POSTGRES_HOST" -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 2; done
           resources:
             requests:
               cpu: 25m
@@ -54,11 +54,9 @@ spec:
               containerPort: 80
           envFrom:
             - configMapRef:
-                name: postgres-configmap
-            - configMapRef:
                 name: nextcloud-configmap
             - secretRef:
-                name: postgres-secret
+                name: nextcloud-db-secret
             - secretRef:
                 name: nextcloud-secret
           resources:

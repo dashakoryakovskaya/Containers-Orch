@@ -9,5 +9,6 @@ resources:
   - pg_service.yml
   - pg_deployment.yml
   - nextcloud_configmap.yml
+  - nextcloud_db_secret.yml
   - nextcloud_secret.yml
   - nextcloud.yml

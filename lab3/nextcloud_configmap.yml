@@ -7,4 +7,5 @@ data:
   NEXTCLOUD_ADMIN_USER: labadmin
   NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1"
   POSTGRES_HOST: postgres-service
+  POSTGRES_DB: nextcloud
   PHP_MEMORY_LIMIT: 512M
